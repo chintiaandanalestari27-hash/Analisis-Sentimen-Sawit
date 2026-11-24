@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAWIT PAPUA AI - Analisis Sentimen NLP Kelapa Sawit Papua</title>
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           ROOT VARIABLES & DESIGN TOKENS
+           Tema: Environmental Technology & Artificial Intelligence
+           ========================================================================== */
+        :root {
+            --hijau-tua: #123D2B;
+            --hijau: #238B57;
+            --hijau-muda: #EAF5ED;
+            --putih: #FFFFFF;
+            --emas: #D6A84F;
+            
+            /* Warna Pendukung / Nuansa Tambahan */
+            --hijau-tua-hover: #0c291d;
+            --hijau-hover: #1b6d44;
+            --hijau-muda-soft: #f4faf6;
+            --emas-soft: rgba(214, 168, 79, 0.15);
+            --emas-hover: #bf9440;
+            --teks-gelap: #142820;
+            --teks-netral: #4a5d54;
+            --teks-terang: #8c9f95;
+            --garis-border: #d4e7db;
+            --garis-border-soft: #e5f1ea;
+            --merah-sentimen: #c0392b;
+            --merah-muda: #fdf2f2;
+            --kuning-sentimen: #d68910;
+            --kuning-muda: #fef9e7;
+            
+            /* Typography */
+            --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            /* Shadows & Transitions */
+            --shadow-sm: 0 2px 8px rgba(18, 61, 43, 0.05);
+            --shadow-md: 0 8px 24px rgba(18, 61, 43, 0.08);
+            --shadow-lg: 0 16px 40px rgba(18, 61, 43, 0.12);
+            --shadow-hover: 0 20px 45px rgba(18, 61, 43, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 30px;
+            --transisi-normal: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transisi-cepat: all 0.2s ease-in-out;
+        }
+
+        /* Reset & Standarisasi */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--teks-gelap);
+            background-color: var(--putih);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transisi-cepat);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
+        }
+
+        /* Container & Utilities */
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Section Headers */
+        .section-header {
+            max-width: 760px;
+            margin: 0 auto 60px auto;
+            text-align: center;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--hijau-muda);
+            color: var(--hijau);
+            font-family: var(--font-heading);
+            font-size: 0.825rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 7px 18px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(35, 139, 87, 0.2);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.35rem;
+            font-weight: 700;
+            color: var(--hijau-tua);
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--teks-netral);
+            line-height: 1.7;
+        }
+
+        /* Tombol / Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 13px 28px;
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            transition: var(--transisi-normal);
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--hijau);
+            color: var(--putih);
+            box-shadow: 0 4px 14px rgba(35, 139, 87, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--hijau-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(35, 139, 87, 0.45);
+            color: var(--putih);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--hijau-tua);
+            border-color: var(--hijau-tua);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--hijau-tua);
+            color: var(--putih);
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background-color: var(--emas);
+            color: var(--putih);
+            box-shadow: 0 4px 14px rgba(214, 168, 79, 0.35);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--emas-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(214, 168, 79, 0.45);
+            color: var(--putih);
+        }
+
+        /* ==========================================================================
+           1. NAVBAR (Sticky & Responsive)
+           ========================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(18, 61, 43, 0.08);
+            transition: var(--transisi-normal);
+            padding: 18px 0;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(18, 61, 43, 0.08);
+            border-bottom: 1px solid rgba(35, 139, 87, 0.12);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--hijau-tua);
+            letter-spacing: -0.3px;
+        }
+
+        .logo-icon-box {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--hijau-tua), var(--hijau));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--putih);
+            font-size: 1.15rem;
+            box-shadow: 0 4px 10px rgba(18, 61, 43, 0.2);
+            position: relative;
+        }
+
+        .logo-icon-box::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--emas);
+            border-radius: 50%;
+            border: 2px solid var(--putih);
+        }
+
+        .logo-text-ai {
+            color: var(--emas);
+            margin-left: 2px;
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-family: var(--font-heading);
+            font-size: 0.925rem;
+            font-weight: 500;
+            color: var(--teks-netral);
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--hijau);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--hijau);
+            transition: var(--transisi-normal);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 10px 22px;
+            font-size: 0.88rem;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            color: var(--hijau-tua);
+            font-size: 1.3rem;
+            transition: var(--transisi-cepat);
+        }
+
+        .hamburger:hover {
+            background-color: var(--hijau-muda);
+        }
+
+        /* ==========================================================================
+           2. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            padding: 160px 0 100px 0;
+            background: linear-gradient(180deg, #F5FAF7 0%, #FFFFFF 100%);
+            overflow: hidden;
+        }
+
+        /* Background Tech Shapes */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(234, 245, 237, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(214, 168, 79, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 640px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--hijau-muda);
+            color: var(--hijau-tua);
+            border: 1px solid var(--garis-border);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-size: 0.825rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge i {
+            color: var(--emas);
+            font-size: 0.95rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--hijau-tua);
+            line-height: 1.22;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title .highlight-text {
+            color: var(--hijau);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--teks-netral);
+            line-height: 1.75;
+            margin-bottom: 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Hero Visual & Glass Cards */
+        .hero-visual-wrapper {
+            position: relative;
+        }
+
+        .hero-main-card {
+            background: linear-gradient(135deg, #123D2B 0%, #1e5e3f 100%);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--garis-border);
+            position: relative;
+            transition: var(--transisi-normal);
+            min-height: 380px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(18, 61, 43, 0.1) 0%, rgba(18, 61, 43, 0.65) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px;
+            color: var(--putih);
+        }
+
+        .hero-overlay-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: fit-content;
+            margin-bottom: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-overlay-caption {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--putih);
+        }
+
+        /* Floating Info Cards */
+        .float-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 12px 30px rgba(18, 61, 43, 0.15);
+            border: 1px solid var(--garis-border);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 3;
+            transition: var(--transisi-normal);
+        }
+
+        .float-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px rgba(18, 61, 43, 0.2);
+        }
+
+        .float-card-top {
+            top: -24px;
+            right: -24px;
+        }
+
+        .float-card-bottom {
+            bottom: -24px;
+            left: -24px;
+        }
+
+        .float-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .float-icon.icon-green {
+            background-color: var(--hijau-muda);
+            color: var(--hijau);
+        }
+
+        .float-icon.icon-gold {
+            background-color: var(--emas-soft);
+            color: var(--emas);
+        }
+
+        .float-text h4 {
+            font-family: var(--font-heading);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--hijau-tua);
+            margin-bottom: 2px;
+        }
+
+        .float-text p {
+            font-size: 0.775rem;
+            color: var(--teks-netral);
+            line-height: 1.3;
+        }
+
+        /* ==========================================================================
+           3. TENTANG PROJECT
+           ========================================================================== */
+        .about-section {
+            background-color: var(--putih);
+            position: relative;
+        }
+
+        .about-intro-box {
+            background-color: var(--hijau-muda-soft);
+            border: 1px solid var(--garis-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-intro-box::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg, var(--hijau), var(--emas));
+        }
+
+        .about-intro-box p {
+            font-size: 1.1rem;
+            color: var(--teks-gelap);
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+
+        .about-intro-box p:last-child {
+            margin-bottom: 0;
+            color: var(--teks-netral);
+            font-size: 1rem;
+        }
+
+        .cards-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--putih);
+            border: 1px solid var(--garis-border);
+            border-radius: var(--radius-lg);
+            padding: 36px 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transisi-normal);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--hijau);
+        }
+
+        .card-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background-color: var(--hijau-muda);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--hijau);
+            font-size: 1.45rem;
+            margin-bottom: 24px;
+            transition: var(--transisi-normal);
+        }
+
+        .feature-card:hover .card-icon-wrapper {
+            background-color: var(--hijau);
+            color: var(--putih);
+            transform: scale(1.05);
+        }
+
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--hijau-tua);
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            color: var(--teks-netral);
+            line-height: 1.7;
+        }
+
+        /* ==========================================================================
+           4. TUJUAN PENELITIAN
+           ========================================================================== */
+        .objectives-section {
+            background-color: #F8FAF9;
+            position: relative;
+        }
+
+        .cards-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .objective-card {
+            background-color: var(--putih);
+            border: 1px solid var(--garis-border);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transisi-normal);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .objective-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: transparent;
+            transition: var(--transisi-normal);
+        }
+
+        .objective-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--hijau);
+        }
+
+        .objective-card:hover::before {
+            background: linear-gradient(90deg, var(--hijau), var(--emas));
+        }
+
+        .objective-number {
+            font-family: var(--font-heading);
+            font-size: 0.825rem;
+            font-weight: 700;
+            color: var(--emas);
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .objective-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background-color: var(--hijau-muda);
+            color: var(--hijau);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            transition: var(--transisi-normal);
+        }
+
+        .objective-card:hover .objective-icon {
+            background-color: var(--hijau-tua);
+            color: var(--emas);
+        }
+
+        .objective-card .card-title {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .objective-card .card-text {
+            font-size: 0.92rem;
+        }
+
+        /* ==========================================================================
+           5. METODOLOGI PENELITIAN (Step Cards / Timeline)
+           ========================================================================== */
+        .methodology-section {
+            background-color: var(--putih);
+            position: relative;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            position: relative;
+        }
+
+        .step-card {
+            background-color: var(--putih);
+            border: 1px solid var(--garis-border);
+            border-radius: var(--radius-lg);
+            padding: 34px 28px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transisi-normal);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--hijau);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .step-badge {
+            width: 44px;
+            height: 44px;
+            background-color: var(--hijau-tua);
+            color: var(--putih);
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--emas);
+        }
+
+        .step-icon {
+            width: 44px;
+            height: 44px;
+            background-color: var(--hijau-muda);
+            color: var(--hijau);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            transition: var(--transisi-normal);
+        }
+
+        .step-card:hover .step-icon {
+            background-color: var(--hijau);
+            color: var(--putih);
+        }
+
+        .step-title {
+            font-family: var(--font-heading);
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--hijau-tua);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .step-desc {
+            font-size: 0.92rem;
+            color: var(--teks-netral);
+            line-height: 1.65;
+        }
+
+        /* ==========================================================================
+           6. KATEGORI SENTIMEN
+           ========================================================================== */
+        .sentiment-section {
+            background-color: #F8FAF9;
+            position: relative;
+        }
+
+        .sentiment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .sentiment-card {
+            background-color: var(--putih);
+            border-radius: var(--radius-lg);
+            padding: 38px 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transisi-normal);
+            border: 1px solid var(--garis-border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sentiment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+        }
+
+        .sentiment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Positif */
+        .sentiment-card.positif::before {
+            background-color: var(--hijau);
+        }
+        .sentiment-card.positif .sentiment-icon-wrap {
+            background-color: var(--hijau-muda);
+            color: var(--hijau);
+        }
+        .sentiment-card.positif .sentiment-badge {
+            background-color: var(--hijau-muda);
+            color: var(--hijau);
+        }
+
+        /* Netral */
+        .sentiment-card.netral::before {
+            background-color: var(--emas);
+        }
+        .sentiment-card.netral .sentiment-icon-wrap {
+            background-color: var(--kuning-muda);
+            color: var(--kuning-sentimen);
+        }
+        .sentiment-card.netral .sentiment-badge {
+            background-color: var(--kuning-muda);
+            color: var(--kuning-sentimen);
+        }
+
+        /* Negatif */
+        .sentiment-card.negatif::before {
+            background-color: var(--merah-sentimen);
+        }
+        .sentiment-card.negatif .sentiment-icon-wrap {
+            background-color: var(--merah-muda);
+            color: var(--merah-sentimen);
+        }
+        .sentiment-card.negatif .sentiment-badge {
+            background-color: var(--merah-muda);
+            color: var(--merah-sentimen);
+        }
+
+        .sentiment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .sentiment-icon-wrap {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .sentiment-badge {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-size: 0.775rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .sentiment-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--hijau-tua);
+            margin-bottom: 14px;
+        }
+
+        .sentiment-desc {
+            font-size: 0.95rem;
+            color: var(--teks-netral);
+            line-height: 1.7;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        .sentiment-focus-box {
+            background-color: #F8FAF9;
+            border: 1px dashed var(--garis-border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            font-size: 0.85rem;
+            color: var(--teks-netral);
+            line-height: 1.5;
+        }
+
+        .sentiment-focus-box strong {
+            color: var(--hijau-tua);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* ==========================================================================
+           7. TEKNOLOGI YANG DIGUNAKAN
+           ========================================================================== */
+        .tech-section {
+            background-color: var(--putih);
+            position: relative;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .tech-card {
+            background-color: var(--putih);
+            border: 1px solid var(--garis-border);
+            border-radius: var(--radius-lg);
+            padding: 30px 22px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transisi-normal);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--hijau);
+        }
+
+        .tech-icon-wrap {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--hijau-muda), #FFFFFF);
+            border: 1px solid var(--garis-border);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: var(--hijau);
+            margin-bottom: 18px;
+            transition: var(--transisi-normal);
+        }
+
+        .tech-card:hover .tech-icon-wrap {
+            background: linear-gradient(135deg, var(--hijau-tua), var(--hijau));
+            color: var(--emas);
+            transform: scale(1.08);
+        }
+
+        .tech-name {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--hijau-tua);
+            margin-bottom: 8px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background-color: var(--hijau-muda);
+            color: var(--hijau-tua);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tech-role {
+            font-size: 0.875rem;
+            color: var(--teks-netral);
+            line-height: 1.55;
+        }
+
+        /* ==========================================================================
+           8. CALL TO ACTION (CTA) & ANALISIS BRIDGE
+           ========================================================================== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--hijau-tua) 0%, #174E37 100%);
+            color: var(--putih);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(35, 139, 87, 0.4) 0%, rgba(18, 61, 43, 0) 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(214, 168, 79, 0.15) 0%, rgba(18, 61, 43, 0) 70%);
+            border-radius: 50%;
+        }
+
+        .cta-box {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--emas);
+            border: 1px solid rgba(214, 168, 79, 0.3);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-family: var(--font-heading);
+            font-size: 0.825rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .cta-title {
+            font-family: var(--font-heading);
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--putih);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .cta-description {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.75;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Interactive Analysis Sandbox Box */
+        .interactive-sandbox {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-top: 30px;
+            text-align: left;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .sandbox-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .sandbox-title {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--putih);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flask-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(214, 168, 79, 0.2);
+            color: var(--emas);
+            border: 1px solid rgba(214, 168, 79, 0.4);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.775rem;
+            font-weight: 600;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--emas);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--emas);
+        }
+
+        .sandbox-textarea {
+            width: 100%;
+            height: 100px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--garis-border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            font-size: 0.95rem;
+            color: var(--teks-gelap);
+            resize: none;
+            outline: none;
+            transition: var(--transisi-cepat);
+            margin-bottom: 16px;
+        }
+
+        .sandbox-textarea:focus {
+            border-color: var(--emas);
+            box-shadow: 0 0 0 3px rgba(214, 168, 79, 0.25);
+            background-color: var(--putih);
+        }
+
+        .sample-chips-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .sample-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .sample-chip {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--putih);
+            font-size: 0.775rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transisi-cepat);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sample-chip:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: var(--emas);
+            color: var(--emas);
+        }
+
+        .sandbox-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .sandbox-result {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: var(--radius-md);
+            color: var(--teks-gelap);
+            border-left: 5px solid var(--hijau);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .result-label {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-meta {
+            font-size: 0.8rem;
+            color: var(--teks-terang);
+        }
+
+        .result-detail {
+            font-size: 0.92rem;
+            color: var(--teks-netral);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           9. FOOTER
+           ========================================================================== */
+        .footer {
+            background-color: #0b241a;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 80px 0 35px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand .logo {
+            color: var(--putih);
+            margin-bottom: 20px;
+        }
+
+        .footer-desc {
+            font-size: 0.93rem;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 440px;
+        }
+
+        .footer-tagline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(35, 139, 87, 0.25);
+            color: #72e0a9;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(35, 139, 87, 0.4);
+        }
+
+        .footer-title {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--putih);
+            margin-bottom: 22px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 32px;
+            height: 2px;
+            background-color: var(--emas);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 0.92rem;
+            transition: var(--transisi-cepat);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--emas);
+            transform: translateX(4px);
+        }
+
+        .footer-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.68);
+            line-height: 1.6;
+        }
+
+        .footer-info-item i {
+            color: var(--emas);
+            margin-top: 4px;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        .footer-academic-badge {
+            color: var(--emas);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           INTERSECTION OBSERVER ANIMATIONS (.reveal)
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top button */
+        .btn-scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 46px;
+            height: 46px;
+            background-color: var(--hijau);
+            color: var(--putih);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            transition: var(--transisi-normal);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .btn-scroll-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .btn-scroll-top:hover {
+            background-color: var(--hijau-tua);
+            transform: translateY(-4px);
+        }
+
+        /* ==========================================================================
+           RESPONSIVE STYLES (MEDIA QUERIES)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual-wrapper {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .cards-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 70px 0;
+            }
+
+            .hero {
+                padding: 130px 0 70px 0;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.85rem;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+
+            /* Mobile Navigation Drawer */
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background-color: var(--putih);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 30px 24px;
+                gap: 20px;
+                box-shadow: 0 16px 30px rgba(18, 61, 43, 0.12);
+                border-bottom: 1px solid var(--garis-border);
+                transform: translateY(-150%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transisi-normal);
+                max-height: calc(100vh - 80px);
+                overflow-y: auto;
+            }
+
+            .nav-links.nav-active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .nav-link {
+                font-size: 1.05rem;
+                width: 100%;
+                padding: 8px 0;
+            }
+
+            .nav-cta {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            /* Single Column Layouts on Mobile */
+            .cards-grid-3,
+            .cards-grid-4,
+            .steps-grid,
+            .sentiment-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .float-card {
+                position: static;
+                margin-top: 15px;
+            }
+
+            .float-card-top,
+            .float-card-bottom {
+                position: static;
+            }
+
+            .interactive-sandbox {
+                padding: 22px 18px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       1. NAVBAR
+       ========================================================================== -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#beranda" class="logo" aria-label="Beranda SAWIT PAPUA AI">
+                <div class="logo-icon-box">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <span>SAWIT PAPUA <span class="logo-text-ai">AI</span></span>
+            </a>
+
+            <!-- Menu Navigasi Utama -->
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+                <li><a href="#tentang" class="nav-link">Tentang Project</a></li>
+                <li><a href="#tujuan" class="nav-link">Tujuan</a></li>
+                <li><a href="#metodologi" class="nav-link">Metodologi</a></li>
+                <li><a href="#kategori" class="nav-link">Kategori Sentimen</a></li>
+                <li><a href="#teknologi" class="nav-link">Teknologi</a></li>
+                <li><a href="#analisis" class="btn btn-primary nav-cta"><i class="fa-solid fa-bolt"></i> Mulai Analisis</a></li>
+            </ul>
+
+            <!-- Tombol Hamburger Mobile -->
+            <button class="hamburger" id="hamburger" aria-label="Buka Menu Navigasi" aria-expanded="false">
+                <i class="fa-solid fa-bars" id="hamburger-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+       2. HERO SECTION
+       ========================================================================== -->
+    <header class="hero" id="beranda">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- Konten Teks Hero -->
+                <div class="hero-content reveal">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>ARTIFICIAL INTELLIGENCE PROJECT</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Memahami Opini Masyarakat tentang <span class="highlight-text">Penanaman Kelapa Sawit</span> di Papua
+                    </h1>
+                    <p class="hero-description">
+                        Pemanfaatan teknologi Natural Language Processing (NLP) berbasis Machine Learning untuk mengidentifikasi, mengolah, dan mengklasifikasikan opini publik secara objektif, mendalam, dan komprehensif demi mendukung diskursus pembangunan yang berwawasan lingkungan.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#analisis" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            Mulai Analisis
+                        </a>
+                        <a href="#tentang" class="btn btn-outline">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Pelajari Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Ilustrasi Perkebunan & Alam Papua -->
+                <div class="hero-visual-wrapper reveal">
+                    <!-- Floating Card Atas -->
+                    <div class="float-card float-card-top">
+                        <div class="float-icon icon-green">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="float-text">
+                            <h4>NLP Engine Terintegrasi</h4>
+                            <p>Bahasa Indonesia Text Processing</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Gambar Utama -->
+                    <div class="hero-main-card">
+                        <!-- Foto Lanskap Alami Papua & Perkebunan Kelapa Sawit Berkelanjutan -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Hutan Hujan Tropis dan Alam Papua yang Asri" 
+                            class="hero-image"
+                            loading="eager"
+                        >
+                        <div class="hero-image-overlay">
+                            <span class="hero-overlay-tag"><i class="fa-solid fa-map-pin"></i> Wilayah Papua</span>
+                            <div class="hero-overlay-caption">Kajian Komprehensif Perspektif Lingkungan & Sosial</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card Bawah -->
+                    <div class="float-card float-card-bottom">
+                        <div class="float-icon icon-gold">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div class="float-text">
+                            <h4>Klasifikasi 3 Kelas</h4>
+                            <p>Setuju • Netral • Tidak Setuju</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+       3. TENTANG PROJECT
+       ========================================================================== -->
+    <section class="section-padding about-section" id="tentang">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge"><i class="fa-solid fa-book-bookmark"></i> LATAR BELAKANG RISET</span>
+                <h2 class="section-title">Mengenal SAWIT PAPUA AI</h2>
+                <p class="section-subtitle">
+                    Inovasi riset komputasi mahasiswa Ilmu Komputer untuk membedah persepsi publik dalam isu strategis perkebunan kelapa sawit di tanah Papua.
+                </p>
+            </div>
+
+            <!-- Deskripsi Latar Belakang -->
+            <div class="about-intro-box reveal">
+                <p>
+                    Penanaman kelapa sawit di wilayah Papua merupakan diskursus multi-dimensi yang melibatkan dinamika konservasi hutan hujan tropis, perlindungan hak ulayat masyarakat adat, hingga potensi akselerasi pertumbuhan ekonomi daerah. Keberagaman perspektif yang beredar di ruang publik digital memerlukan pendekatan analitik yang objektif dan terukur.
+                </p>
+                <p>
+                    <strong>SAWIT PAPUA AI</strong> hadir sebagai platform penelitian terapan yang memanfaatkan metode Natural Language Processing (NLP) untuk menyaring intisari teks aspirasi masyarakat. Dengan memproses ribuan data opini berbahasa Indonesia secara otomatis, sistem ini menghasilkan pemetaan sentimen yang transparan guna mendukung kajian ilmiah dan perumusan kebijakan yang berkelanjutan.
+                </p>
+            </div>
+
+            <!-- 3 Kartu Pilar Project -->
+            <div class="cards-grid-3">
+                <div class="feature-card reveal">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="card-title">Analisis Opini Masyarakat</h3>
+                    <p class="card-text">
+                        Menangkap dan mengekstraksi keberagaman opini publik dari berbagai kanal digital secara etis, mengidentifikasi isu-isu substansial terkait dampak lingkungan, kesejahteraan sosial, dan iklim ketenagakerjaan di Papua.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="card-title">Klasifikasi Sentimen</h3>
+                    <p class="card-text">
+                        Mengkategorisasikan teks aspirasi masyarakat ke dalam polaritas sentimen positif, netral, dan negatif secara terstruktur untuk mengukur tingkat penerimaan dan kekhawatiran publik secara akurat.
+                    </p>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="card-icon-wrapper">
+                        <i class="fa-solid fa-code-branch"></i>
+                    </div>
+                    <h3 class="card-title">Pemanfaatan NLP Modern</h3>
+                    <p class="card-text">
+                        Mengintegrasikan tahapan pemrosesan bahasa alami teks bahasa Indonesia, mencakup normalisasi teks, tokenisasi, pembobotan kata TF-IDF, serta klasifikasi berbasis algoritma Machine Learning yang tangguh.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       4. TUJUAN PENELITIAN
+       ========================================================================== -->
+    <section class="section-padding objectives-section" id="tujuan">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge"><i class="fa-solid fa-bullseye"></i> SASARAN UTAMA</span>
+                <h2 class="section-title">Tujuan Penelitian</h2>
+                <p class="section-subtitle">
+                    Empat sasaran strategis yang menjadi acuan pengujian dan keberhasilan dalam implementasi sistem SAWIT PAPUA AI.
+                </p>
+            </div>
+
+            <!-- 4 Kartu Tujuan -->
+            <div class="cards-grid-4">
+                <div class="objective-card reveal">
+                    <span class="objective-number">Tujuan 01</span>
+                    <div class="objective-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="card-title">Mengidentifikasi Opini Masyarakat</h3>
+                    <p class="card-text">
+                        Mengumpulkan dan mengenali pola persepsi masyarakat terkait aktivitas penanaman kelapa sawit di Papua dari berbagai sumber teks terbuka.
+                    </p>
+                </div>
+
+                <div class="objective-card reveal">
+                    <span class="objective-number">Tujuan 02</span>
+                    <div class="objective-icon">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="card-title">Mengklasifikasikan Sentimen Masyarakat</h3>
+                    <p class="card-text">
+                        Mengelompokkan kecenderungan sentimen masyarakat secara akurat ke dalam kelas sentimen positif, netral, dan negatif berdasarkan konten tulisan.
+                    </p>
+                </div>
+
+                <div class="objective-card reveal">
+                    <span class="objective-number">Tujuan 03</span>
+                    <div class="objective-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="card-title">Menerapkan Teknologi NLP dalam Teks</h3>
+                    <p class="card-text">
+                        Mengimplementasikan alur pipeline Natural Language Processing komprehensif yang dirancang khusus untuk membedah karakteristik bahasa Indonesia.
+                    </p>
+                </div>
+
+                <div class="objective-card reveal">
+                    <span class="objective-number">Tujuan 04</span>
+                    <div class="objective-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h3 class="card-title">Menampilkan Hasil Secara Informatif</h3>
+                    <p class="card-text">
+                        Menyajikan visualisasi komparasi dan ringkasan analitik opini secara interaktif, mudah dipahami, serta memiliki nilai guna akademis dan praktis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       5. METODOLOGI PENELITIAN
+       ========================================================================== -->
+    <section class="section-padding methodology-section" id="metodologi">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge"><i class="fa-solid fa-diagram-project"></i> ALUR ILMIAH</span>
+                <h2 class="section-title">Metodologi Penelitian</h2>
+                <p class="section-subtitle">
+                    Tahapan sistematis pemrosesan data dari tahap ekstraksi korpus mentah hingga visualisasi hasil klasifikasi sentimen akhir.
+                </p>
+            </div>
+
+            <!-- Grid 6 Langkah Metodologi -->
+            <div class="steps-grid">
+                <!-- Tahap 1 -->
+                <div class="step-card reveal">
+                    <div class="step-header">
+                        <div class="step-badge">01</div>
+                        <div class="step-icon">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                    </div>
+                    <h3 class="step-title">Pengumpulan Dataset</h3>
+                    <p class="step-desc">
+                        Mengumpulkan korpus opini masyarakat mengenai kelapa sawit di Papua dari berbagai kanal digital terverifikasi dan menyimpannya dalam format dataset terstruktur.
+                    </p>
+                </div>
+
+                <!-- Tahap 2 -->
+                <div class="step-card reveal">
+                    <div class="step-header">
+                        <div class="step-badge">02</div>
+                        <div class="step-icon">
+                            <i class="fa-solid fa-filter"></i>
+                        </div>
+                    </div>
+                    <h3 class="step-title">Data Preprocessing</h3>
+                    <p class="step-desc">
+                        Membersihkan data melalui serangkaian proses: Case Folding, Cleansing (menghapus URL & tanda baca), Tokenizing, Stopwords Removal, serta Stemming kata dasar bahasa Indonesia.
+                    </p>
+                </div>
+
+                <!-- Tahap 3 -->
+                <div class="step-card reveal">
+                    <div class="step-header">
+                        <div class="step-badge">03</div>
+                        <div class="step-icon">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                    </div>
+                    <h3 class="step-title">Ekstraksi Fitur TF-IDF</h3>
+                    <p class="step-desc">
+                        Mentransformasikan kata-kata dalam dokumen ke dalam representasi vektor numerik menggunakan pembobotan <em>Term Frequency - Inverse Document Frequency</em> (TF-IDF).
+                    </p>
+                </div>
+
+                <!-- Tahap 4 -->
+                <div class="step-card reveal">
+                    <div class="step-header">
+                        <div class="step-badge">04</div>
+                        <div class="step-icon">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                    </div>
+                    <h3 class="step-title">Klasifikasi Naive Bayes & SVM</h3>
+                    <p class="step-desc">
+                        Melatih dan membandingkan performa model klasifikasi menggunakan pendekatan probabilistik Naive Bayes serta algoritma Support Vector Machine (SVM) dengan hyperplane optimal.
+                    </p>
+                </div>
+
+                <!-- Tahap 5 -->
+                <div class="step-card reveal">
+                    <div class="step-header">
+                        <div class="step-badge">05</div>
+                        <div class="step-icon">
+                            <i class="fa-solid fa-square-check"></i>
+                        </div>
+                    </div>
+                    <h3 class="step-title">Evaluasi Model</h3>
+                    <p class="step-desc">
+                        Menguji keandalan hasil prediksi model melalui metrik evaluasi standar riset Machine Learning, termasuk Confusion Matrix, Precision, Recall, dan F1-Score.
+                    </p>
+                </div>
+
+                <!-- Tahap 6 -->
+                <div class="step-card reveal">
+                    <div class="step-header">
+                        <div class="step-badge">06</div>
+                        <div class="step-icon">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+                    </div>
+                    <h3 class="step-title">Visualisasi Hasil</h3>
+                    <p class="step-desc">
+                        Menyajikan ringkasan proporsi sentimen, kata kunci dominan, dan interpretasi visual pada dashboard yang mudah diakses guna penarikan simpulan penelitian.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       6. KATEGORI SENTIMEN
+       ========================================================================== -->
+    <section class="section-padding sentiment-section" id="kategori">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge"><i class="fa-solid fa-list-check"></i> TAKSONOMI KELAS</span>
+                <h2 class="section-title">Kategori Sentimen</h2>
+                <p class="section-subtitle">
+                    Klasifikasi opini masyarakat dikelompokkan ke dalam tiga kategori polaritas dengan batasan makna yang terdefinisi secara ilmiah.
+                </p>
+            </div>
+
+            <!-- 3 Kartu Kategori Sentimen -->
+            <div class="sentiment-grid">
+                <!-- Sentimen Positif: Setuju -->
+                <div class="sentiment-card positif reveal">
+                    <div class="sentiment-header">
+                        <div class="sentiment-icon-wrap">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="sentiment-badge">Kelas: Setuju</span>
+                    </div>
+                    <h3 class="sentiment-title">Setuju (Mendukung)</h3>
+                    <p class="sentiment-desc">
+                        Opini yang menunjukkan persetujuan, dukungan, atau pandangan positif terhadap keberadaan perkebunan kelapa sawit di Papua. Menyoroti dampak positif terhadap pertumbuhan ekonomi daerah, pembukaan lapangan kerja baru, serta perbaikan fasilitas infrastruktur masyarakat lokal.
+                    </p>
+                    <div class="sentiment-focus-box">
+                        <strong>Fokus Indikator:</strong>
+                        Peningkatan taraf hidup, kesempatan kerja putra daerah, kemitraan petani lokal, kontribusi pendapatan asli daerah.
+                    </div>
+                </div>
+
+                <!-- Sentimen Netral -->
+                <div class="sentiment-card netral reveal">
+                    <div class="sentiment-header">
+                        <div class="sentiment-icon-wrap">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <span class="sentiment-badge">Kelas: Netral</span>
+                    </div>
+                    <h3 class="sentiment-title">Netral (Objektif)</h3>
+                    <p class="sentiment-desc">
+                        Opini yang tidak menunjukkan kecenderungan setuju maupun tidak setuju secara jelas. Merupakan pernyataan faktual, informasi kebijakan, penyampaian data perizinan, atau wacana akademis objektif seputar tata kelola perkebunan kelapa sawit di Papua.
+                    </p>
+                    <div class="sentiment-focus-box">
+                        <strong>Fokus Indikator:</strong>
+                        Sosialisasi regulasi pemerintah, pelaporan luas konsesi lahan, prosedur izin investasi, wacana akademik berimbang.
+                    </div>
+                </div>
+
+                <!-- Sentimen Negatif: Tidak Setuju -->
+                <div class="sentiment-card negatif reveal">
+                    <div class="sentiment-header">
+                        <div class="sentiment-icon-wrap">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+                        <span class="sentiment-badge">Kelas: Tidak Setuju</span>
+                    </div>
+                    <h3 class="sentiment-title">Tidak Setuju (Menolak)</h3>
+                    <p class="sentiment-desc">
+                        Opini yang menyuarakan ketidaksetujuan, kritik, atau penolakan terhadap perluasan perkebunan kelapa sawit di tanah Papua. Berpusat pada kekhawatiran degradasi ekologis, penyempitan hutan adat Papua, konflik hak ulayat, serta ancaman kepunahan keanekaragaman hayati endemik.
+                    </p>
+                    <div class="sentiment-focus-box">
+                        <strong>Fokus Indikator:</strong>
+                        Kekhawatiran deforestasi, perlindungan hak adat masyarakat ulayat, ancaman biodiversitas, potensi bencana lingkungan.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       7. TEKNOLOGI YANG DIGUNAKAN
+       ========================================================================== -->
+    <section class="section-padding tech-section" id="teknologi">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge"><i class="fa-solid fa-cubes"></i> TECH STACK</span>
+                <h2 class="section-title">Teknologi yang Digunakan</h2>
+                <p class="section-subtitle">
+                    Kombinasi bahasa pemrograman, pustaka data science, algoritma pembelajaran mesin, dan framework web yang membangun arsitektur sistem.
+                </p>
+            </div>
+
+            <!-- Grid 8 Kartu Teknologi -->
+            <div class="tech-grid">
+                <!-- Python -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <h3 class="tech-name">Python</h3>
+                    <span class="tech-badge">Core Language</span>
+                    <p class="tech-role">Bahasa pemrograman utama dalam implementasi pipeline NLP, ekstraksi data, dan pemodelan Machine Learning.</p>
+                </div>
+
+                <!-- Pandas -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-solid fa-table"></i>
+                    </div>
+                    <h3 class="tech-name">Pandas</h3>
+                    <span class="tech-badge">Data Wrangling</span>
+                    <p class="tech-role">Pustaka manipulasi data tabular untuk membaca, mengolah, dan memfilter dataset opini masyarakat secara efisien.</p>
+                </div>
+
+                <!-- NumPy -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                    </div>
+                    <h3 class="tech-name">NumPy</h3>
+                    <span class="tech-badge">Numerical Computing</span>
+                    <p class="tech-role">Komputasi matriks dan array multi-dimensi untuk mendukung operasi vektor matematis berkecepatan tinggi.</p>
+                </div>
+
+                <!-- Scikit-learn -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="tech-name">Scikit-learn</h3>
+                    <span class="tech-badge">ML Toolkit</span>
+                    <p class="tech-role">Toolkit pembelajaran mesin untuk pembagian dataset, pemodelan algoritma, serta metrik evaluasi klasifikasi.</p>
+                </div>
+
+                <!-- TF-IDF -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-solid fa-font"></i>
+                    </div>
+                    <h3 class="tech-name">TF-IDF</h3>
+                    <span class="tech-badge">Feature Extraction</span>
+                    <p class="tech-role">Metode penentuan bobot kata berdasarkan frekuensi kemunculan dalam dokumen terhadap seluruh korpus teks.</p>
+                </div>
+
+                <!-- Naive Bayes -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="tech-name">Naive Bayes</h3>
+                    <span class="tech-badge">Classifier Model</span>
+                    <p class="tech-role">Algoritma klasifikasi probabilistik berbasis Teorema Bayes yang efektif dan cepat dalam analisis teks.</p>
+                </div>
+
+                <!-- Support Vector Machine -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-solid fa-bezier-curve"></i>
+                    </div>
+                    <h3 class="tech-name">SVM</h3>
+                    <span class="tech-badge">Classifier Model</span>
+                    <p class="tech-role">Support Vector Machine untuk menemukan bidang pemisah berdimensi tinggi yang memaksimalkan margin klasifikasi.</p>
+                </div>
+
+                <!-- Flask -->
+                <div class="tech-card reveal">
+                    <div class="tech-icon-wrap">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="tech-name">Flask</h3>
+                    <span class="tech-badge">Web Microframework</span>
+                    <p class="tech-role">Framework backend Python ringan untuk menyajikan REST API inferensi sentimen ke antarmuka aplikasi web.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       8. CALL TO ACTION & ANALISIS INTEGRATION
+       ========================================================================== -->
+    <section class="section-padding cta-section" id="analisis">
+        <div class="container">
+            <div class="cta-box reveal">
+                <span class="cta-badge"><i class="fa-solid fa-sparkles"></i> INTERFACE PENGUJIAN</span>
+                <h2 class="cta-title">Jelajahi Analisis Sentimen Masyarakat</h2>
+                <p class="cta-description">
+                    Uji coba langsung pemrosesan teks opini menggunakan arsitektur Natural Language Processing. Masukkan kalimat opini mengenai penanaman kelapa sawit di Papua dan amati bagaimana sistem mengklasifikasikan sentimen secara otomatis.
+                </p>
+
+                <!-- Sandbox Pengujian Interaktif yang Siap Dihubungkan ke Flask Backend -->
+                <div class="interactive-sandbox">
+                    <div class="sandbox-header">
+                        <div class="sandbox-title">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>Portal Pengujian Model NLP</span>
+                        </div>
+                        <div class="flask-indicator">
+                            <span class="pulse-dot"></span>
+                            <span>Siap Terhubung ke Flask Backend</span>
+                        </div>
+                    </div>
+
+                    <!-- Pemilihan Model & Input Teks Sentimen -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                        <span style="font-size: 0.85rem; color: rgba(255,255,255,0.85); font-weight: 500;">
+                            <i class="fa-solid fa-pen-to-square"></i> Tulis Teks Opini:
+                        </span>
+                        <div style="display: inline-flex; align-items: center; gap: 8px;">
+                            <label for="model-select" style="font-size: 0.82rem; color: var(--emas); font-weight: 600;">
+                                <i class="fa-solid fa-sliders"></i> Model ML:
+                            </label>
+                            <select id="model-select" style="background: rgba(255,255,255,0.95); border: 1px solid var(--garis-border); border-radius: 8px; padding: 4px 10px; font-size: 0.82rem; color: var(--teks-gelap); font-weight: 600; outline: none; cursor: pointer;">
+                                <option value="svm" selected>Linear SVM (Model Utama)</option>
+                                <option value="nb">Multinomial Naive Bayes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <textarea 
+                        id="sentiment-input" 
+                        class="sandbox-textarea" 
+                        placeholder="Ketik atau tempel opini masyarakat mengenai kelapa sawit di Papua di sini (misal: terkait lingkungan, lapangan kerja, atau hak adat)..."
+                    ></textarea>
+
+                    <!-- Chip Contoh Kalimat Cepat -->
+                    <span class="sample-chips-label"><i class="fa-solid fa-lightbulb"></i> Klik salah satu contoh opini untuk menguji:</span>
+                    <div class="sample-chips">
+                        <button type="button" class="sample-chip" data-sample="Perkebunan kelapa sawit membuka banyak lapangan kerja baru dan meningkatkan kesejahteraan ekonomi keluarga petani di Papua.">
+                            <i class="fa-solid fa-circle-check"></i> Contoh Setuju
+                        </button>
+                        <button type="button" class="sample-chip" data-sample="Pemerintah daerah bersama dinas terkait sedang meninjau kelengkapan regulasi izin perkebunan kelapa sawit di Papua Barat.">
+                            <i class="fa-solid fa-scale-balanced"></i> Contoh Netral
+                        </button>
+                        <button type="button" class="sample-chip" data-sample="Pembukaan lahan sawit dikhawatirkan merusak kelestarian hutan adat dan mengancam habitat satwa langka endemik Papua.">
+                            <i class="fa-solid fa-circle-xmark"></i> Contoh Tidak Setuju
+                        </button>
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="sandbox-actions">
+                        <button type="button" id="btn-analyze" class="btn btn-gold">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Mulai Analisis Sekarang
+                        </button>
+                        <button type="button" id="btn-reset" class="btn btn-outline" style="color: var(--putih); border-color: rgba(255,255,255,0.4);">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                            Reset
+                        </button>
+                    </div>
+
+                    <!-- Hasil Analisis -->
+                    <div id="sandbox-result" class="sandbox-result">
+                        <div class="result-header">
+                            <div class="result-label" id="result-label">
+                                <!-- Label hasil dinamis via JavaScript -->
+                            </div>
+                            <div class="result-meta" id="result-meta">
+                                Model: Linear SVM &amp; Naive Bayes
+                            </div>
+                        </div>
+
+                        <!-- Probabilitas Kelas Bar -->
+                        <div id="result-prob-box" style="margin: 14px 0 16px 0; background: #F4FAF6; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--garis-border);">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px;">
+                                <span style="color: var(--hijau);"><i class="fa-solid fa-circle-check"></i> Setuju: <span id="prob-pos">0%</span></span>
+                                <span style="color: var(--kuning-sentimen);"><i class="fa-solid fa-scale-balanced"></i> Netral: <span id="prob-net">0%</span></span>
+                                <span style="color: var(--merah-sentimen);"><i class="fa-solid fa-circle-xmark"></i> Tidak Setuju: <span id="prob-neg">0%</span></span>
+                            </div>
+                            <div style="width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; display: flex;">
+                                <div id="bar-pos" style="width: 33.3%; background: var(--hijau); height: 100%; transition: width 0.5s ease;"></div>
+                                <div id="bar-net" style="width: 33.3%; background: var(--emas); height: 100%; transition: width 0.5s ease;"></div>
+                                <div id="bar-neg" style="width: 33.3%; background: var(--merah-sentimen); height: 100%; transition: width 0.5s ease;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Teks Bersih NLP Preprocessing -->
+                        <div id="result-clean-box" style="font-size: 0.82rem; color: var(--teks-netral); margin-bottom: 12px; background: #FFFFFF; padding: 8px 12px; border-radius: 6px; border: 1px dashed var(--garis-border);">
+                            <strong><i class="fa-solid fa-filter"></i> Hasil Preprocessing Teks:</strong> <span id="result-clean-text" style="font-style: italic;">-</span>
+                        </div>
+
+                        <p class="result-detail" id="result-detail">
+                            <!-- Keterangan penjelasan hasil -->
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       9. FOOTER
+       ========================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand & Deskripsi Singkat -->
+                <div class="footer-brand">
+                    <a href="#beranda" class="logo" aria-label="Beranda SAWIT PAPUA AI">
+                        <div class="logo-icon-box">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span>SAWIT PAPUA <span class="logo-text-ai">AI</span></span>
+                    </a>
+                    <p class="footer-desc">
+                        Sistem riset berbasis Natural Language Processing (NLP) untuk menganalisis dan mengklasifikasikan opini masyarakat terhadap penanaman kelapa sawit di Papua secara terstruktur, objektif, dan transparan.
+                    </p>
+                    <div class="footer-tagline-badge">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Research Project • Ilmu Komputer</span>
+                    </div>
+                </div>
+
+                <!-- Navigasi Cepat Website -->
+                <div class="footer-nav">
+                    <h4 class="footer-title">Navigasi Halaman</h4>
+                    <ul class="footer-links">
+                        <li><a href="#beranda"><i class="fa-solid fa-angle-right"></i> Beranda</a></li>
+                        <li><a href="#tentang"><i class="fa-solid fa-angle-right"></i> Tentang Project</a></li>
+                        <li><a href="#tujuan"><i class="fa-solid fa-angle-right"></i> Tujuan Penelitian</a></li>
+                        <li><a href="#metodologi"><i class="fa-solid fa-angle-right"></i> Metodologi Riset</a></li>
+                        <li><a href="#kategori"><i class="fa-solid fa-angle-right"></i> Kategori Sentimen</a></li>
+                        <li><a href="#teknologi"><i class="fa-solid fa-angle-right"></i> Teknologi</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> <strong>SAWIT PAPUA AI</strong>. Seluruh Hak Cipta Dilindungi.</p>
+                <p class="footer-academic-badge">
+                    Artificial Intelligence &amp; Natural Language Processing Project
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button class="btn-scroll-top" id="btn-scroll-top" aria-label="Kembali ke atas">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- ==========================================================================
+       D. JAVASCRIPT (Vanilla JS)
+       Fitur: Mobile Nav, Sticky Navbar, Smooth Scroll, Reveal Observer, Sandbox Handler
+       ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Tahun Copyright Otomatis
+            const currentYearSpan = document.getElementById('current-year');
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
+            }
+
+            // 2. Mobile Hamburger Navigation
+            const hamburger = document.getElementById('hamburger');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const navLinks = document.getElementById('nav-links');
+            const navItems = document.querySelectorAll('.nav-link, .nav-cta');
+
+            if (hamburger && navLinks) {
+                hamburger.addEventListener('click', function () {
+                    const isOpen = navLinks.classList.contains('nav-active');
+                    if (isOpen) {
+                        navLinks.classList.remove('nav-active');
+                        hamburgerIcon.classList.remove('fa-xmark');
+                        hamburgerIcon.classList.add('fa-bars');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    } else {
+                        navLinks.classList.add('nav-active');
+                        hamburgerIcon.classList.remove('fa-bars');
+                        hamburgerIcon.classList.add('fa-xmark');
+                        hamburger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+
+                // Tutup menu mobile ketika salah satu tautan diklik
+                navItems.forEach(item => {
+                    item.addEventListener('click', function () {
+                        navLinks.classList.remove('nav-active');
+                        hamburgerIcon.classList.remove('fa-xmark');
+                        hamburgerIcon.classList.add('fa-bars');
+                        hamburger.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // 3. Navbar Sticky & Perubahan Gaya Saat Scroll + Tombol Scroll Top
+            const navbar = document.getElementById('navbar');
+            const btnScrollTop = document.getElementById('btn-scroll-top');
+
+            window.addEventListener('scroll', function () {
+                const scrollPos = window.scrollY;
+
+                if (scrollPos > 40) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                if (scrollPos > 400) {
+                    btnScrollTop.classList.add('visible');
+                } else {
+                    btnScrollTop.classList.remove('visible');
+                }
+
+                // Active Link Spy
+                highlightActiveNav();
+            });
+
+            // Klik Tombol Scroll Top
+            if (btnScrollTop) {
+                btnScrollTop.addEventListener('click', function () {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // 4. Highlight Nav Link Aktif Sesuai Section yang Terlihat
+            const sections = document.querySelectorAll('header[id], section[id]');
+            const navLinkElements = document.querySelectorAll('.nav-link');
+
+            function highlightActiveNav() {
+                const scrollY = window.pageYOffset;
+                sections.forEach(current => {
+                    const sectionHeight = current.offsetHeight;
+                    const sectionTop = current.offsetTop - 120;
+                    const sectionId = current.getAttribute('id');
+
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        navLinkElements.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            // 5. Animasi Kemunculan Elemen (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    root: null,
+                    threshold: 0.05,
+                    rootMargin: '0px 0px 60px 0px'
+                });
+
+                revealElements.forEach(el => revealObserver.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('revealed'));
+            }
+
+            // Fail-safe: Pastikan seluruh elemen tetap terlihat dalam kondisi apapun
+            setTimeout(() => {
+                revealElements.forEach(el => el.classList.add('revealed'));
+            }, 500);
+
+            // 6. Interactive Analysis Sandbox (Siap Terhubung ke Flask Backend)
+            const sentimentInput = document.getElementById('sentiment-input');
+            const btnAnalyze = document.getElementById('btn-analyze');
+            const btnReset = document.getElementById('btn-reset');
+            const resultBox = document.getElementById('sandbox-result');
+            const resultLabel = document.getElementById('result-label');
+            const resultDetail = document.getElementById('result-detail');
+            const sampleChips = document.querySelectorAll('.sample-chip');
+
+            // Set contoh teks ketika chip diklik
+            sampleChips.forEach(chip => {
+                chip.addEventListener('click', function () {
+                    const sampleText = this.getAttribute('data-sample');
+                    sentimentInput.value = sampleText;
+                    sentimentInput.focus();
+                });
+            });
+
+            // Reset tombol
+            if (btnReset) {
+                btnReset.addEventListener('click', function () {
+                    sentimentInput.value = '';
+                    resultBox.style.display = 'none';
+                    sentimentInput.focus();
+                });
+            }
+
+            // Eksekusi Analisis
+            if (btnAnalyze) {
+                btnAnalyze.addEventListener('click', function () {
+                    const text = sentimentInput.value.trim();
+
+                    if (!text) {
+                        alert('Silakan masukkan atau pilih contoh teks opini terlebih dahulu.');
+                        sentimentInput.focus();
+                        return;
+                    }
+
+                    const selectedModel = document.getElementById('model-select') ? document.getElementById('model-select').value : 'svm';
+
+                    // Tampilkan status memuat (loading)
+                    const originalBtnContent = btnAnalyze.innerHTML;
+                    btnAnalyze.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memproses dengan Model NLP...';
+                    btnAnalyze.disabled = true;
+
+                    // Mengirim teks ke backend Flask (/api/analyze)
+                    fetch('/api/analyze', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text: text, model: selectedModel })
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Server error');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        btnAnalyze.innerHTML = originalBtnContent;
+                        btnAnalyze.disabled = false;
+
+                        if (data.status === 'success') {
+                            renderModelResult(data);
+                        } else {
+                            throw new Error(data.message || 'Gagal memproses analisis');
+                        }
+                    })
+                    .catch(err => {
+                        // Fallback cerdas: jika halaman dibuka langsung tanpa menjalankan server Flask
+                        console.warn('Backend Flask belum aktif, beralih ke simulasi cerdas:', err);
+                        setTimeout(() => {
+                            btnAnalyze.innerHTML = originalBtnContent;
+                            btnAnalyze.disabled = false;
+                            renderClientFallback(text);
+                        }, 500);
+                    });
+                });
+            }
+
+            // Fungsi untuk menampilkan hasil langsung dari model Flask
+            function renderModelResult(data) {
+                let colorClass = 'var(--emas)';
+                let iconHtml = '<i class="fa-solid fa-scale-balanced" style="color: var(--emas);"></i>';
+                let labelText = (data.label || data.sentiment || '').toLowerCase();
+                let statusText = 'NETRAL';
+
+                if (labelText.includes('tidak setuju') || labelText.includes('negatif')) {
+                    colorClass = 'var(--merah-sentimen)';
+                    iconHtml = '<i class="fa-solid fa-circle-xmark" style="color: var(--merah-sentimen);"></i>';
+                    resultBox.style.borderLeftColor = 'var(--merah-sentimen)';
+                    statusText = 'TIDAK SETUJU';
+                } else if (labelText.includes('setuju') || labelText.includes('positif')) {
+                    colorClass = 'var(--hijau)';
+                    iconHtml = '<i class="fa-solid fa-circle-check" style="color: var(--hijau);"></i>';
+                    resultBox.style.borderLeftColor = 'var(--hijau)';
+                    statusText = 'SETUJU';
+                } else {
+                    colorClass = 'var(--emas)';
+                    iconHtml = '<i class="fa-solid fa-scale-balanced" style="color: var(--emas);"></i>';
+                    resultBox.style.borderLeftColor = 'var(--emas)';
+                    statusText = 'NETRAL';
+                }
+
+                resultLabel.innerHTML = `${iconHtml} <span style="color: ${colorClass}; font-weight: 700;">Status: ${statusText} (${data.confidence}%)</span>`;
+                
+                const resultMeta = document.getElementById('result-meta');
+                if (resultMeta) {
+                    resultMeta.innerHTML = `<span style="color: var(--hijau);"><i class="fa-solid fa-circle-dot"></i> Live Model</span> • ${data.model_used}`;
+                }
+
+                // Update probabilitas bar (kompatibel dengan setuju, netral, tidak setuju)
+                const pSetuju = (data.probabilities.setuju !== undefined) ? data.probabilities.setuju : (data.probabilities.positif || 0);
+                const pNetral = (data.probabilities.netral !== undefined) ? data.probabilities.netral : 0;
+                const pTidakSetuju = (data.probabilities.tidak_setuju !== undefined) ? data.probabilities.tidak_setuju : (data.probabilities.negatif || 0);
+
+                const elProbPos = document.getElementById('prob-pos');
+                const elProbNet = document.getElementById('prob-net');
+                const elProbNeg = document.getElementById('prob-neg');
+                const elBarPos = document.getElementById('bar-pos');
+                const elBarNet = document.getElementById('bar-net');
+                const elBarNeg = document.getElementById('bar-neg');
+
+                if (elProbPos) elProbPos.textContent = pSetuju + '%';
+                if (elProbNet) elProbNet.textContent = pNetral + '%';
+                if (elProbNeg) elProbNeg.textContent = pTidakSetuju + '%';
+
+                if (elBarPos) elBarPos.style.width = pSetuju + '%';
+                if (elBarNet) elBarNet.style.width = pNetral + '%';
+                if (elBarNeg) elBarNeg.style.width = pTidakSetuju + '%';
+
+                // Update Cleaned text
+                const elCleanText = document.getElementById('result-clean-text');
+                if (elCleanText) {
+                    elCleanText.textContent = data.cleaned_text || '(Tidak ada perubahan)';
+                }
+
+                resultDetail.textContent = data.detail;
+                resultBox.style.display = 'block';
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Fungsi fallback simulasi jika file dibuka standalone
+            function renderClientFallback(text) {
+                const lowerText = text.toLowerCase();
+                let statusText = 'NETRAL';
+                let colorClass = 'var(--emas)';
+                let iconHtml = '<i class="fa-solid fa-scale-balanced" style="color: var(--emas);"></i>';
+                let detailText = '';
+
+                const kataPositif = ['kerja', 'kesejahteraan', 'peluang', 'meningkatkan', 'maju', 'untung', 'lapangan', 'ekonomi', 'bagus', 'dukung', 'positif', 'investasi'];
+                const kataNegatif = ['rusak', 'ancam', 'hutan', 'deforestasi', 'hilang', 'adat', 'ulayat', 'punah', 'bencana', 'tolak', 'bahaya', 'konflik', 'merusak'];
+
+                let skorPositif = 0;
+                let skorNegatif = 0;
+
+                kataPositif.forEach(kata => { if (lowerText.includes(kata)) skorPositif++; });
+                kataNegatif.forEach(kata => { if (lowerText.includes(kata)) skorNegatif++; });
+
+                let pSetuju = 20, pNetral = 60, pTidakSetuju = 20;
+
+                if (skorPositif > skorNegatif) {
+                    statusText = 'SETUJU';
+                    colorClass = 'var(--hijau)';
+                    iconHtml = '<i class="fa-solid fa-circle-check" style="color: var(--hijau);"></i>';
+                    detailText = 'Opini teridentifikasi mendukung (SETUJU) terhadap penanaman kelapa sawit di Papua. Teks menekankan peluang kerja dan pertumbuhan ekonomi daerah.';
+                    resultBox.style.borderLeftColor = 'var(--hijau)';
+                    pSetuju = 88; pNetral = 8; pTidakSetuju = 4;
+                } else if (skorNegatif > skorPositif) {
+                    statusText = 'TIDAK SETUJU';
+                    colorClass = 'var(--merah-sentimen)';
+                    iconHtml = '<i class="fa-solid fa-circle-xmark" style="color: var(--merah-sentimen);"></i>';
+                    detailText = 'Opini teridentifikasi menolak/mengkritik (TIDAK SETUJU) penanaman kelapa sawit di Papua. Teks memuat kekhawatiran terkait perlindungan hutan adat dan deforestasi.';
+                    resultBox.style.borderLeftColor = 'var(--merah-sentimen)';
+                    pSetuju = 4; pNetral = 10; pTidakSetuju = 86;
+                } else {
+                    statusText = 'NETRAL';
+                    colorClass = 'var(--emas)';
+                    iconHtml = '<i class="fa-solid fa-scale-balanced" style="color: var(--emas);"></i>';
+                    detailText = 'Opini teridentifikasi bersikap NETRAL. Teks cenderung menyampaikan informasi regulasi dan kebijakan sawit di Papua tanpa keberpihakan eksplisit.';
+                    resultBox.style.borderLeftColor = 'var(--emas)';
+                    pSetuju = 15; pNetral = 75; pTidakSetuju = 10;
+                }
+
+                resultLabel.innerHTML = `${iconHtml} <span style="color: ${colorClass}; font-weight: 700;">Status: ${statusText}</span>`;
+                
+                const resultMeta = document.getElementById('result-meta');
+                if (resultMeta) {
+                    resultMeta.innerHTML = `<span style="color: var(--emas);"><i class="fa-solid fa-circle-info"></i> Mode Standalone</span> • Jalankan python app.py untuk Model Asli`;
+                }
+
+                const elProbPos = document.getElementById('prob-pos');
+                const elProbNet = document.getElementById('prob-net');
+                const elProbNeg = document.getElementById('prob-neg');
+                const elBarPos = document.getElementById('bar-pos');
+                const elBarNet = document.getElementById('bar-net');
+                const elBarNeg = document.getElementById('bar-neg');
+
+                if (elProbPos) elProbPos.textContent = pSetuju + '%';
+                if (elProbNet) elProbNet.textContent = pNetral + '%';
+                if (elProbNeg) elProbNeg.textContent = pTidakSetuju + '%';
+
+                if (elBarPos) elBarPos.style.width = pSetuju + '%';
+                if (elBarNet) elBarNet.style.width = pNetral + '%';
+                if (elBarNeg) elBarNeg.style.width = pTidakSetuju + '%';
+
+                const elCleanText = document.getElementById('result-clean-text');
+                if (elCleanText) {
+                    elCleanText.textContent = text.toLowerCase().replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+                }
+
+                resultDetail.textContent = detailText;
+                resultBox.style.display = 'block';
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+    </script>
+</body>
+</html>
