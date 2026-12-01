@@ -12,7 +12,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 from sklearn.calibration import CalibratedClassifierCV
-from sklearn.naive_bayes import MultinomialNB
 from sklearn.linear_model import LogisticRegression
 
 # Pemetaan emoji ke kata emosional
@@ -60,7 +59,7 @@ def bersihkan_teks(teks):
     return ' '.join(tokens)
 
 def train_and_save_models(dataset_path='dataset_sentimen_sawit_papua_final.csv', models_dir='models'):
-    """Melatih TF-IDF, Linear SVM (Calibrated), dan Naive Bayes lalu menyimpannya."""
+    """Melatih TF-IDF, Linear SVM (Calibrated), dan Logistic Regression lalu menyimpannya."""
     os.makedirs(models_dir, exist_ok=True)
 
     if not os.path.exists(dataset_path):
@@ -92,29 +91,29 @@ def train_and_save_models(dataset_path='dataset_sentimen_sawit_papua_final.csv',
     svm_calibrated = CalibratedClassifierCV(base_svm, cv=3)
     svm_calibrated.fit(X_tfidf, y)
 
-    # 2. Model Pembanding: Naive Bayes (MultinomialNB)
-    print(f"[*] Melatih Model Pembanding: Multinomial Naive Bayes...")
-    nb_model = MultinomialNB()
-    nb_model.fit(X_tfidf, y)
+    # 2. Model Pembanding: Logistic Regression (sesuai notebook eksperimen)
+    print(f"[*] Melatih Model Pembanding: Logistic Regression...")
+    logreg_model = LogisticRegression(max_iter=1000, class_weight='balanced', random_state=42)
+    logreg_model.fit(X_tfidf, y)
 
     # Simpan artefak model
     svm_path = os.path.join(models_dir, 'sentiment_model.pkl')
-    nb_path = os.path.join(models_dir, 'sentiment_model_nb.pkl')
+    logreg_path = os.path.join(models_dir, 'sentiment_model_pembanding.pkl')
     tfidf_path = os.path.join(models_dir, 'tfidf_vectorizer.pkl')
     classes_path = os.path.join(models_dir, 'label_classes.pkl')
 
     joblib.dump(svm_calibrated, svm_path)
-    joblib.dump(nb_model, nb_path)
+    joblib.dump(logreg_model, logreg_path)
     joblib.dump(tfidf, tfidf_path)
     joblib.dump(list(svm_calibrated.classes_), classes_path)
 
     print(f"[V] Semua model berhasil disimpan di folder '{models_dir}':")
     print(f"    - {svm_path}")
-    print(f"    - {nb_path}")
+    print(f"    - {logreg_path}")
     print(f"    - {tfidf_path}")
     print(f"    - {classes_path}")
 
-    return svm_calibrated, nb_model, tfidf, list(svm_calibrated.classes_)
+    return svm_calibrated, logreg_model, tfidf, list(svm_calibrated.classes_)
 
 if __name__ == '__main__':
     train_and_save_models()

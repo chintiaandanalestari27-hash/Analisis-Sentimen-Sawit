@@ -1891,9 +1891,9 @@
                             <i class="fa-solid fa-network-wired"></i>
                         </div>
                     </div>
-                    <h3 class="step-title">Klasifikasi Naive Bayes & SVM</h3>
+                    <h3 class="step-title">Klasifikasi Linear SVM &amp; Logistic Regression</h3>
                     <p class="step-desc">
-                        Melatih dan membandingkan performa model klasifikasi menggunakan pendekatan probabilistik Naive Bayes serta algoritma Support Vector Machine (SVM) dengan hyperplane optimal.
+                        Melatih dan membandingkan performa model klasifikasi menggunakan algoritma utama Linear Support Vector Machine (SVM) dengan hyperplane optimal serta Logistic Regression sebagai model pembanding.
                     </p>
                 </div>
 
@@ -2065,14 +2065,14 @@
                     <p class="tech-role">Metode penentuan bobot kata berdasarkan frekuensi kemunculan dalam dokumen terhadap seluruh korpus teks.</p>
                 </div>
 
-                <!-- Naive Bayes -->
+                <!-- Logistic Regression -->
                 <div class="tech-card reveal">
                     <div class="tech-icon-wrap">
                         <i class="fa-solid fa-chart-line"></i>
                     </div>
-                    <h3 class="tech-name">Naive Bayes</h3>
+                    <h3 class="tech-name">Logistic Regression</h3>
                     <span class="tech-badge">Classifier Model</span>
-                    <p class="tech-role">Algoritma klasifikasi probabilistik berbasis Teorema Bayes yang efektif dan cepat dalam analisis teks.</p>
+                    <p class="tech-role">Algoritma klasifikasi linier berbasis fungsi probabilitas logistik yang efektif dan cepat sebagai model pembanding analisis teks.</p>
                 </div>
 
                 <!-- Support Vector Machine -->
@@ -2134,7 +2134,7 @@
                             </label>
                             <select id="model-select" style="background: rgba(255,255,255,0.95); border: 1px solid var(--garis-border); border-radius: 8px; padding: 4px 10px; font-size: 0.82rem; color: var(--teks-gelap); font-weight: 600; outline: none; cursor: pointer;">
                                 <option value="svm" selected>Linear SVM (Model Utama)</option>
-                                <option value="nb">Multinomial Naive Bayes</option>
+                                <option value="logreg">Logistic Regression (Pembanding)</option>
                             </select>
                         </div>
                     </div>
@@ -2178,7 +2178,7 @@
                                 <!-- Label hasil dinamis via JavaScript -->
                             </div>
                             <div class="result-meta" id="result-meta">
-                                Model: Linear SVM &amp; Naive Bayes
+                                Model: Linear SVM &amp; Logistic Regression
                             </div>
                         </div>
 

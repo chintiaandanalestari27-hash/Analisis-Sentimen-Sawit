@@ -2,7 +2,7 @@
 =============================================================================
 SAWIT PAPUA AI - Backend Flask Application
 Sistem Analisis Sentimen Opini Masyarakat Terhadap Penanaman Kelapa Sawit di Papua
-Menggunakan Natural Language Processing (NLP) & Machine Learning (SVM & Naive Bayes)
+Menggunakan Natural Language Processing (NLP) & Machine Learning (SVM & Logistic Regression)
 =============================================================================
 """
 
@@ -74,20 +74,20 @@ def bersihkan_teks(teks):
 # PEMUATAN MODEL & ARTEFAK MACHINE LEARNING
 # =============================================================================
 model_svm = None
-model_nb = None
+model_logreg = None
 tfidf_vectorizer = None
 label_classes = ['netral', 'setuju', 'tidak setuju']
 
 def inisialisasi_model():
     """Memuat model dari folder models/, jika belum ada otomatis melatih dari dataset."""
-    global model_svm, model_nb, tfidf_vectorizer, label_classes
+    global model_svm, model_logreg, tfidf_vectorizer, label_classes
 
     svm_path = os.path.join(MODELS_DIR, 'sentiment_model.pkl')
-    nb_path = os.path.join(MODELS_DIR, 'sentiment_model_nb.pkl')
+    logreg_path = os.path.join(MODELS_DIR, 'sentiment_model_pembanding.pkl')
     tfidf_path = os.path.join(MODELS_DIR, 'tfidf_vectorizer.pkl')
     classes_path = os.path.join(MODELS_DIR, 'label_classes.pkl')
 
-    perlu_training = not (os.path.exists(svm_path) and os.path.exists(tfidf_path))
+    perlu_training = not (os.path.exists(svm_path) and os.path.exists(logreg_path) and os.path.exists(tfidf_path))
 
     if perlu_training:
         print("[*] File model belum ditemukan, memulai proses pelatihan otomatis...")
@@ -98,8 +98,8 @@ def inisialisasi_model():
     model_svm = joblib.load(svm_path)
     tfidf_vectorizer = joblib.load(tfidf_path)
 
-    if os.path.exists(nb_path):
-        model_nb = joblib.load(nb_path)
+    if os.path.exists(logreg_path):
+        model_logreg = joblib.load(logreg_path)
 
     if os.path.exists(classes_path):
         label_classes = joblib.load(classes_path)
@@ -129,7 +129,7 @@ def home():
 def api_analyze():
     """
     Endpoint API untuk mengklasifikasikan sentimen teks.
-    Menerima JSON: { "text": "...", "model": "svm" | "nb" }
+    Menerima JSON: { "text": "...", "model": "svm" | "logreg" }
     """
     try:
         data = request.get_json(silent=True) or request.form
@@ -152,9 +152,9 @@ def api_analyze():
         vektor_fitur = tfidf_vectorizer.transform([teks_bersih])
 
         # Pemilihan Model
-        if tipe_model == 'nb' and model_nb is not None:
-            model_aktif = model_nb
-            nama_model = "Multinomial Naive Bayes"
+        if tipe_model in ('logreg', 'lr') and model_logreg is not None:
+            model_aktif = model_logreg
+            nama_model = "Logistic Regression"
         else:
             model_aktif = model_svm
             nama_model = "Linear SVM (Calibrated)"
@@ -235,7 +235,7 @@ def api_status():
         'app_name': 'SAWIT PAPUA AI',
         'models_loaded': {
             'svm_calibrated': model_svm is not None,
-            'naive_bayes': model_nb is not None,
+            'logistic_regression': model_logreg is not None,
             'tfidf_vectorizer': tfidf_vectorizer is not None
         },
         'classes': label_classes
